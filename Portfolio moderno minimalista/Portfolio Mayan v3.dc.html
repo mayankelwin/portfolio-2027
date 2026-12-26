@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-f20508f3-0053-4a7b-b896-946083cb10c7/styles.css">
+<script src="./image-slot.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+body { margin: 0; text-wrap: pretty; overflow-x: clip; color: #ece6db; font-family: var(--font-body);
+  background-color: #15171a;
+  background-image: radial-gradient(#2a2e33 1.2px, transparent 1.7px), linear-gradient(180deg, #15171a 0%, #111315 100%);
+  background-size: 22px 22px, 100% 100%; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+a { color: #e8894a; text-decoration: none; }
+a:hover { color: #f2a672; }
+button:focus-visible, a:focus-visible { outline: 3px solid #d9722e; outline-offset: 3px; }
+</style>
+</helmet>
+
+<div style="position:sticky; top:16px; z-index:20; max-width:1240px; margin:16px auto 0; padding:0 clamp(16px,4vw,56px);">
+  <nav style="display:flex; align-items:center; gap:clamp(12px,2.5vw,28px); padding:10px 10px 10px 24px; background:#e9e4da; color:#121417; border:2.5px solid #121417; border-radius:999px; box-shadow:4px 4px 0 #d9722e;">
+    <span style="font-family:var(--font-heading); font-size:20px; margin-right:auto; white-space:nowrap;">Mayan<span style="color:#b85a1c;">.</span></span>
+    <a href="#projetos" style="white-space:nowrap; font-weight:700; color:#121417;" style-hover="color: #b85a1c;">{{ t.navProjects }}</a>
+    <a href="#experiencia" style="white-space:nowrap; font-weight:700; color:#121417;" style-hover="color: #b85a1c;">{{ t.navExp }}</a>
+    <div style="display:flex; gap:2px; padding:3px; border-radius:999px; border:2px solid #121417;">
+      <button type="button" onClick="{{ setPt }}" style="border:0; cursor:pointer; font:inherit; font-size:13px; font-weight:700; padding:5px 11px; border-radius:999px; background:{{ ptBg }}; color:{{ ptFg }};">PT</button>
+      <button type="button" onClick="{{ setEn }}" style="border:0; cursor:pointer; font:inherit; font-size:13px; font-weight:700; padding:5px 11px; border-radius:999px; background:{{ enBg }}; color:{{ enFg }};">EN</button>
+    </div>
+    <a href="#contato" style="white-space:nowrap; font-weight:700; font-size:15px; padding:10px 20px; border-radius:999px; background:#121417; color:#e9e4da; border:2.5px solid #121417;" style-hover="background: #2a2e33; color: #e9e4da;">{{ t.cta }}</a>
+  </nav>
+</div>
+
+<div style="position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:0 clamp(20px,5vw,72px);">
+
+  <section data-screen-label="Hero" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap:64px clamp(32px,5vw,72px); align-items:center; padding:104px 0 120px;">
+    <div style="display:flex; flex-direction:column; gap:28px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:10px; height:10px; border-radius:50%; background:#9bb06a; box-shadow:0 0 0 4px #33401f;"></span>
+        <span style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#a9b0b8;">{{ t.available }}</span>
+      </div>
+      <h1 style="font-family:var(--font-heading); font-weight:400; font-size:clamp(44px,6vw,80px); line-height:1.06; margin:0 0 0 -0.028em; color:#ece6db;">
+        {{ t.h1a }} <span style="display:inline-block; background:#d9722e; color:#121417; border:2.5px solid #121417; border-radius:999px; padding:0 0.28em 0.06em; transform:rotate(-2deg); box-shadow:5px 5px 0 #e9e4da;">{{ t.h1b }}</span>
+      </h1>
+      <p style="font-size:18px; line-height:1.65; max-width:48ch; margin:0; color:#b7bcc2;">{{ t.intro }}</p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+        <a href="#contato" style="font-weight:700; font-size:16px; padding:14px 26px; border-radius:999px; background:#d9722e; color:#121417; border:2.5px solid #121417; box-shadow:4px 4px 0 #e9e4da;" style-hover="transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #e9e4da; color: #121417;" style-active="transform: translate(3px,3px); box-shadow: 1px 1px 0 #e9e4da;">{{ t.cta }}</a>
+        <a href="#projetos" style="font-weight:700; font-size:16px; padding:14px 26px; border-radius:999px; color:#ece6db; border:2.5px solid #4a5058;" style-hover="border-color: #ece6db; color: #ece6db;">{{ t.seeProjects }}</a>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+        <sc-for list="{{ skills }}" as="s" hint-placeholder-count="6">
+          <span style="font-size:13px; font-weight:700; padding:6px 12px; border-radius:999px; border:2px solid #3a3f46; color:#c9ced4; background:#1c1f23;">{{ s }}</span>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position:relative; padding:24px 24px 32px 0;">
+      <div style="position:absolute; right:-8px; top:-20px; z-index:2; width:124px; height:124px; border-radius:50%; background:#6f7f4f; color:#f1ede4; border:2.5px solid #121417; display:grid; place-content:center; text-align:center; transform:rotate(10deg); box-shadow:4px 4px 0 #121417;">
+        <span style="font-family:var(--font-heading); font-size:22px; line-height:1.1;">{{ t.stickerA }}</span>
+        <span style="font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-top:4px;">ERP · SaaS</span>
+      </div>
+      <div style="border:2.5px solid #121417; border-radius:calc(1.5 * var(--radius-lg)); background:#e9e4da; box-shadow:10px 10px 0 #d9722e; overflow:hidden; transform:rotate(-1.5deg);">
+        <div style="display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:2.5px solid #121417; color:#121417;">
+          <span style="width:12px; height:12px; border-radius:50%; background:#d9722e; border:2px solid #121417;"></span>
+          <span style="width:12px; height:12px; border-radius:50%; background:#8a96a3; border:2px solid #121417;"></span>
+          <span style="width:12px; height:12px; border-radius:50%; background:#6f7f4f; border:2px solid #121417;"></span>
+          <span style="margin-left:12px; font-size:13px; font-weight:700;">gestao-auto</span>
+        </div>
+        <div style="aspect-ratio:16 / 10;">
+          <image-slot id="v2-hero" shape="rect" src="uploads/imagens-1790697056427-zcvu.png" placeholder="Projeto em destaque" style="width:100%; height:100%;"></image-slot>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos" data-screen-label="Projetos" style="padding:0 0 120px; scroll-margin-top:96px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px 40px; flex-wrap:wrap; margin-bottom:40px; padding-bottom:28px; border-bottom:2px dashed #3a3f46;">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <span style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#e8894a;">{{ t.projectsKicker }}</span>
+        <h2 style="font-family:var(--font-heading); font-weight:400; font-size:clamp(36px,4.4vw,56px); line-height:1.06; margin:0;">{{ t.projectsTitle }}</h2>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+          <button type="button" onClick="{{ f.onClick }}" style="cursor:pointer; font:inherit; font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px; padding:8px 10px 8px 18px; border-radius:999px; border:2.5px solid {{ f.border }}; background:{{ f.bg }}; color:{{ f.fg }};">
+            {{ f.label }}
+            <span style="font-size:12px; min-width:24px; height:24px; padding:0 7px; box-sizing:border-box; border-radius:999px; display:grid; place-content:center; background:{{ f.countBg }}; color:{{ f.countFg }};">{{ f.count }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:36px 32px;">
+      <sc-for list="{{ visible }}" as="p" hint-placeholder-count="3">
+        <button type="button" onClick="{{ p.open }}" style="all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; background:#e9e4da; color:#121417; border:2.5px solid #121417; border-radius:calc(1.5 * var(--radius-lg)); box-shadow:6px 6px 0 {{ p.shadow }}; overflow:hidden; transition:transform .15s, box-shadow .15s;" style-hover="transform: translate(-3px,-3px); box-shadow: 10px 10px 0 #d9722e;">
+          <div style="display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:2.5px solid #121417;">
+            <span style="width:10px; height:10px; border-radius:50%; border:2px solid #121417;"></span>
+            <span style="width:10px; height:10px; border-radius:50%; border:2px solid #121417;"></span>
+            <span style="width:10px; height:10px; border-radius:50%; border:2px solid #121417;"></span>
+            <span style="margin-left:auto; font-size:11.5px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; padding:3px 10px; border-radius:999px; background:{{ p.catBg }}; color:{{ p.catFg }}; border:2px solid #121417;">{{ p.catLabel }}</span>
+          </div>
+          <div style="aspect-ratio:16 / 10; background:#cfd4d9; border-bottom:2.5px solid #121417;">
+            <image-slot id="{{ p.slot }}" shape="rect" src="{{ p.src }}" placeholder="{{ t.dropImage }}" style="width:100%; height:100%;"></image-slot>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; padding:22px 24px 24px; flex:1;">
+            <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;">
+              <h3 style="font-family:var(--font-heading); font-weight:400; font-size:26px; line-height:1.15; margin:0;">{{ p.title }}</h3>
+              <span style="font-size:13px; font-weight:700; color:#4f555c; white-space:nowrap;">{{ p.year }}</span>
+            </div>
+            <p style="font-size:15.5px; line-height:1.55; margin:0; color:#33373c;">{{ p.summary }}</p>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; padding-top:10px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <sc-for list="{{ p.tags }}" as="s" hint-placeholder-count="2">
+                  <span style="font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; border:2px solid #121417;">{{ s }}</span>
+                </sc-for>
+              </div>
+              <span style="flex:none; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700;">{{ t.details }}<span style="width:34px; height:34px; border-radius:50%; background:#121417; color:#e9e4da; display:grid; place-content:center; font-size:16px;">→</span></span>
+            </div>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="experiencia" data-screen-label="Experiência" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:40px clamp(32px,6vw,112px); padding:0 0 120px; scroll-margin-top:96px;">
+    <h2 style="font-family:var(--font-heading); font-weight:400; font-size:clamp(36px,4.4vw,56px); line-height:1.06; margin:0;">{{ t.expTitle }}</h2>
+    <div style="display:flex; flex-direction:column; border-left:3px solid #3a3f46; margin-left:10px;">
+      <sc-for list="{{ experience }}" as="e" hint-placeholder-count="2">
+        <div style="position:relative; padding:0 0 40px 36px; display:flex; flex-direction:column; gap:6px;">
+          <span style="position:absolute; left:-12px; top:2px; width:18px; height:18px; border-radius:50%; background:{{ e.dot }}; border:3px solid #15171a;"></span>
+          <span style="font-size:14px; font-weight:700; color:#e8894a;">{{ e.period }}</span>
+          <span style="font-family:var(--font-heading); font-size:24px; line-height:1.2;">{{ e.role }}</span>
+          <span style="font-size:16px; line-height:1.6; color:#a9b0b8;">{{ e.detail }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Depoimentos" style="padding:0 0 120px;">
+    <h2 style="font-family:var(--font-heading); font-weight:400; font-size:clamp(36px,4.4vw,56px); line-height:1.06; margin:0 0 56px;">{{ t.testiTitle }}</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:48px clamp(28px,4vw,56px);">
+      <sc-for list="{{ testimonials }}" as="q" hint-placeholder-count="2">
+        <figure style="margin:0; display:flex; flex-direction:column; gap:22px;">
+          <div style="position:relative; padding:28px 32px; border:2.5px solid #121417; border-radius:calc(1.5 * var(--radius-lg)); background:#e9e4da; color:#121417; box-shadow:6px 6px 0 #6f7f4f;">
+            <blockquote style="margin:0; font-size:19px; line-height:1.55; font-weight:500;">{{ q.text }}</blockquote>
+            <span style="position:absolute; left:36px; bottom:-14px; width:22px; height:22px; background:#e9e4da; border-right:2.5px solid #121417; border-bottom:2.5px solid #121417; transform:rotate(45deg);"></span>
+          </div>
+          <figcaption style="display:flex; gap:14px; align-items:center; padding-left:20px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:{{ q.tint }}; border:2.5px solid #e9e4da; flex:none;"></div>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <span style="font-weight:700; font-size:16px;">{{ q.name }}</span>
+              <span style="font-size:14px; color:#a9b0b8;">{{ q.role }}</span>
+            </div>
+          </figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="contato" data-screen-label="Contato" style="padding:0 0 64px;">
+    <div style="position:relative; background:#d9722e; color:#121417; border:2.5px solid #121417; border-radius:calc(2 * var(--radius-lg)); box-shadow:10px 10px 0 #e9e4da; padding:clamp(40px,6vw,88px) clamp(24px,5vw,72px); display:flex; flex-direction:column; gap:28px; overflow:hidden;">
+      <div style="position:absolute; right:-70px; bottom:-70px; width:260px; height:260px; border-radius:50%; background:#b85a1c; border:2.5px solid #121417;"></div>
+      <h2 style="position:relative; font-family:var(--font-heading); font-weight:400; font-size:clamp(36px,5vw,64px); line-height:1.05; margin:0; max-width:15ch;">{{ t.contactTitle }}</h2>
+      <p style="position:relative; font-size:18px; line-height:1.6; margin:0; max-width:46ch; font-weight:500;">{{ t.contactSub }}</p>
+      <div style="position:relative; display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="mailto:mayankelwin@gmail.com" style="font-weight:700; font-size:17px; padding:16px 28px; border-radius:999px; background:#121417; color:#e9e4da; border:2.5px solid #121417; box-shadow:4px 4px 0 #e9e4da;" style-hover="transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #e9e4da; color: #e9e4da;" style-active="transform: translate(3px,3px); box-shadow: 1px 1px 0 #e9e4da;">mayankelwin@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 0 48px; font-size:14px; font-weight:600; color:#8a9199;">
+    <span>© 2026 Mayan Kelwin Bispo da Silva</span>
+    <a href="#" style="color:#b7bcc2;">{{ t.top }} ↑</a>
+  </footer>
+</div>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ close }}" style="position:fixed; inset:0; z-index:50; background:rgba(10,11,13,.82); display:flex; justify-content:center; padding:clamp(16px,4vh,48px) clamp(12px,3vw,32px); overflow-y:auto; box-sizing:border-box;">
+    <div role="dialog" aria-modal="true" onClick="{{ stop }}" style="position:relative; width:100%; max-width:980px; height:fit-content; margin:auto 0; background:#e9e4da; color:#121417; border:2.5px solid #121417; border-radius:calc(1.5 * var(--radius-lg)); box-shadow:10px 10px 0 #d9722e; overflow:hidden;">
+      <div style="display:flex; align-items:center; gap:8px; padding:12px 12px 12px 18px; border-bottom:2.5px solid #121417;">
+        <span style="width:12px; height:12px; border-radius:50%; background:#d9722e; border:2px solid #121417;"></span>
+        <span style="width:12px; height:12px; border-radius:50%; background:#8a96a3; border:2px solid #121417;"></span>
+        <span style="width:12px; height:12px; border-radius:50%; background:#6f7f4f; border:2px solid #121417;"></span>
+        <span style="margin-left:12px; font-size:13px; font-weight:700;">{{ cur.slug }}</span>
+        <button type="button" onClick="{{ close }}" aria-label="Fechar" style="margin-left:auto; cursor:pointer; width:40px; height:40px; border-radius:50%; border:2.5px solid #121417; background:#121417; color:#e9e4da; font:inherit; font-size:18px; font-weight:700; display:grid; place-content:center;">✕</button>
+      </div>
+      <div style="aspect-ratio:16 / 8; background:#cfd4d9; border-bottom:2.5px solid #121417;">
+        <image-slot id="{{ cur.slotBig }}" shape="rect" src="{{ cur.src }}" placeholder="{{ t.dropImage }}" style="width:100%; height:100%;"></image-slot>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:36px 48px; padding:clamp(24px,4vw,44px);">
+        <div style="display:flex; flex-direction:column; gap:18px; grid-column:span 2; min-width:0;">
+          <span style="align-self:flex-start; font-size:11.5px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; padding:4px 12px; border-radius:999px; background:{{ cur.catBg }}; color:{{ cur.catFg }}; border:2px solid #121417;">{{ cur.catLabel }}</span>
+          <h3 style="font-family:var(--font-heading); font-weight:400; font-size:clamp(32px,4vw,48px); line-height:1.08; margin:0;">{{ cur.title }}</h3>
+          <p style="font-size:17px; line-height:1.7; margin:0; color:#2a2e33;">{{ cur.desc }}</p>
+          <sc-if value="{{ cur.hasHighlights }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+              <span style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#8c4314;">{{ t.highlights }}</span>
+              <sc-for list="{{ cur.highlights }}" as="h" hint-placeholder-count="3">
+                <div style="display:flex; gap:12px; align-items:flex-start; font-size:16px; line-height:1.55;">
+                  <span style="flex:none; width:22px; height:22px; margin-top:1px; border-radius:50%; background:#6f7f4f; border:2px solid #121417; color:#f1ede4; font-size:12px; font-weight:700; display:grid; place-content:center;">✓</span>
+                  <span>{{ h }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:22px; padding:24px; border:2.5px solid #121417; border-radius:var(--radius-lg); background:#dcd6ca; align-self:start;">
+          <sc-for list="{{ cur.meta }}" as="m" hint-placeholder-count="3">
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <span style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#4f555c;">{{ m.k }}</span>
+              <span style="font-size:16px; font-weight:600;">{{ m.v }}</span>
+            </div>
+          </sc-for>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <span style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#4f555c;">{{ t.stack }}</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <sc-for list="{{ cur.stack }}" as="s" hint-placeholder-count="3">
+                <span style="font-size:13px; font-weight:700; padding:4px 11px; border-radius:999px; border:2px solid #121417; background:#e9e4da;">{{ s }}</span>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">
+            <sc-for list="{{ cur.links }}" as="l" hint-placeholder-count="2">
+              <a href="{{ l.href }}" target="_blank" rel="noopener" style="display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:15px; padding:12px 18px; border-radius:999px; background:{{ l.bg }}; color:{{ l.fg }}; border:2.5px solid #121417; box-shadow:3px 3px 0 #121417;" style-hover="transform: translate(-2px,-2px); box-shadow: 5px 5px 0 #121417;">{{ l.label }}<span>↗</span></a>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:12px; padding:16px clamp(24px,4vw,44px); border-top:2.5px solid #121417; background:#dcd6ca;">
+        <button type="button" onClick="{{ prev }}" style="cursor:pointer; font:inherit; font-weight:700; font-size:15px; padding:10px 18px; border-radius:999px; border:2.5px solid #121417; background:transparent; color:#121417;">← {{ t.prev }}</button>
+        <button type="button" onClick="{{ next }}" style="cursor:pointer; font:inherit; font-weight:700; font-size:15px; padding:10px 18px; border-radius:999px; border:2.5px solid #121417; background:#121417; color:#e9e4da;">{{ t.next }} →</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultLang&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;PT&quot;, &quot;EN&quot;], &quot;default&quot;: &quot;PT&quot;, &quot;tsType&quot;: &quot;'PT' | 'EN'&quot;}}">
+// Para adicionar projetos: acrescente um objeto em PROJECTS. cat: 'pro' | 'pessoal' | 'estudo'.
+const PROJECTS = [
+  { id: 'gestao', cat: 'pro', title: 'Gestão Auto', year: '2025', src: 'uploads/imagens-1790697056427-zcvu.png',
+    client: 'Digital Ventura', tags: ['ERP', 'SPA'], stack: ['SPA', 'OpenAPI', 'REST'],
+    summary: { PT: 'Front-end de um ERP para o setor automotivo.', EN: 'Front-end for an automotive ERP.' },
+    desc: { PT: 'SPA do módulo front-end de um ERP para o setor automotivo (Digital Ventura), cobrindo fluxos de vendas, faturamento, estoque e cadastros — consumindo uma API própria via contrato OpenAPI, sem lógica de negócio ou persistência local.',
+            EN: 'Front-end SPA for an automotive ERP (Digital Ventura) covering sales, invoicing, inventory and records — consuming an in-house API through an OpenAPI contract, with no business logic or local persistence.' },
+    highlights: { PT: ['Fluxos de vendas, faturamento, estoque e cadastros', 'Integração tipada via contrato OpenAPI', 'Sem lógica de negócio nem persistência no cliente'],
+                  EN: ['Sales, invoicing, inventory and records flows', 'Typed integration via OpenAPI contract', 'No business logic or persistence on the client'] },
+    role: { PT: 'Desenvolvedor front-end', EN: 'Front-end developer' }, links: [] },
+  { id: 'studfy', cat: 'pessoal', title: 'Studfy', year: '2025', src: '',
+    client: '', tags: ['EdTech', 'IA'], stack: ['IA'],
+    summary: { PT: 'Sistema de ensino com IA e motor de caderno.', EN: 'AI learning system with a notebook engine.' },
+    desc: { PT: 'Sistema de ensino com IA e motor de caderno.', EN: 'AI-powered learning system with a notebook engine.' },
+    highlights: { PT: [], EN: [] }, role: { PT: 'Criador · full-stack', EN: 'Creator · full-stack' },
+    links: [{ label: 'Demo', href: '#' }, { label: 'GitHub', href: '#' }] },
+  { id: 'mille', cat: 'pessoal', title: 'Mille', year: '2026', src: '',
+    client: '', tags: ['CRM', 'Workspaces'], stack: ['SaaS'],
+    summary: { PT: 'CRM completo com foco em workspaces.', EN: 'Complete CRM built around workspaces.' },
+    desc: { PT: 'CRM completo e gestão super minimalista e com foco em workspaces.', EN: 'A complete CRM and ultra-minimal management tool built around workspaces.' },
+    highlights: { PT: [], EN: [] }, role: { PT: 'Criador · full-stack', EN: 'Creator · full-stack' },
+    links: [{ label: 'Demo', href: '#' }, { label: 'GitHub', href: '#' }] },
+  { id: 'estudo1', cat: 'estudo', title: 'Projeto de estudo', year: '2026', src: '',
+    client: '', tags: ['Estudo'], stack: ['Tecnologia'],
+    summary: { PT: 'Exemplo — substitua pelo seu projeto de estudo.', EN: 'Example — replace with your study project.' },
+    desc: { PT: 'Descreva o que você quis praticar, o que construiu e o que aprendeu.', EN: 'Describe what you practiced, what you built and what you learned.' },
+    highlights: { PT: [], EN: [] }, role: { PT: 'Estudo individual', EN: 'Solo study' },
+    links: [{ label: 'GitHub', href: '#' }] }
+];
+const CATS = {
+  pro: { PT: 'Profissional', EN: 'Client work', bg: '#d9722e', fg: '#121417', shadow: '#d9722e' },
+  pessoal: { PT: 'Pessoal', EN: 'Personal', bg: '#6f7f4f', fg: '#f1ede4', shadow: '#6f7f4f' },
+  estudo: { PT: 'Estudo', EN: 'Study', bg: '#8a96a3', fg: '#121417', shadow: '#8a96a3' }
+};
+
+class Component extends DCLogic {
+  state = { lang: null, filter: 'all', openId: null };
+  onKey = (e) => {
+    if (!this.state.openId) return;
+    if (e.key === 'Escape') this.setState({ openId: null });
+    if (e.key === 'ArrowRight') this.step(1);
+    if (e.key === 'ArrowLeft') this.step(-1);
+  };
+  componentDidMount() { window.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); document.body.style.overflow = ''; }
+  componentDidUpdate() { document.body.style.overflow = this.state.openId ? 'hidden' : ''; }
+  list() { const f = this.state.filter; return f === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === f); }
+  step(d) {
+    const l = this.list(); const i = l.findIndex(p => p.id === this.state.openId);
+    if (i < 0) return; this.setState({ openId: l[(i + d + l.length) % l.length].id });
+  }
+  renderVals() {
+    const L = this.state.lang ?? this.props.defaultLang ?? 'PT';
+    const pt = L === 'PT';
+    const t = pt ? {
+      navProjects: 'Projetos', navExp: 'Experiência', cta: 'Pedir orçamento', seeProjects: 'Ver projetos',
+      available: 'Aceitando novos projetos', h1a: 'Desenvolvo sistemas que', h1b: 'viram rotina.',
+      intro: 'Sou Mayan Kelwin, desenvolvedor front-end. Construo SPAs, ERPs e produtos SaaS com interfaces limpas, integradas a APIs bem definidas.',
+      stickerA: 'Freela', projectsKicker: 'Portfólio', projectsTitle: 'Projetos', all: 'Todos', details: 'Detalhes',
+      dropImage: 'Imagem do projeto', highlights: 'Destaques', stack: 'Tecnologias', prev: 'Anterior', next: 'Próximo',
+      mRole: 'Papel', mClient: 'Cliente', mYear: 'Ano',
+      expTitle: 'Experiência', testiTitle: 'Clientes',
+      contactTitle: 'Tem um sistema para tirar do papel?', contactSub: 'Conte o que você precisa. Respondo por e-mail com escopo, prazo e valor.',
+      top: 'Voltar ao topo'
+    } : {
+      navProjects: 'Work', navExp: 'Experience', cta: 'Get a quote', seeProjects: 'See work',
+      available: 'Taking on new projects', h1a: 'I build systems that', h1b: 'become routine.',
+      intro: "I'm Mayan Kelwin, a front-end developer. I build SPAs, ERPs and SaaS products with clean interfaces, wired to well-defined APIs.",
+      stickerA: 'Freelance', projectsKicker: 'Portfolio', projectsTitle: 'Work', all: 'All', details: 'Details',
+      dropImage: 'Project image', highlights: 'Highlights', stack: 'Stack', prev: 'Previous', next: 'Next',
+      mRole: 'Role', mClient: 'Client', mYear: 'Year',
+      expTitle: 'Experience', testiTitle: 'Clients',
+      contactTitle: 'Got a system to build?', contactSub: 'Tell me what you need. I reply by email with scope, timeline and price.',
+      top: 'Back to top'
+    };
+    const decorate = (p) => {
+      const c = CATS[p.cat];
+      return { ...p, catLabel: c[L], catBg: c.bg, catFg: c.fg, shadow: c.shadow, slot: 'v3-' + p.id, slotBig: 'v3-big-' + p.id,
+        summary: p.summary[L], desc: p.desc[L], open: () => this.setState({ openId: p.id }) };
+    };
+    const keys = [['all', t.all], ['pro', CATS.pro[L]], ['pessoal', CATS.pessoal[L]], ['estudo', CATS.estudo[L]]];
+    const filters = keys.map(([k, label]) => {
+      const on = this.state.filter === k;
+      const count = k === 'all' ? PROJECTS.length : PROJECTS.filter(p => p.cat === k).length;
+      return { label, count, onClick: () => this.setState({ filter: k }),
+        bg: on ? '#e9e4da' : 'transparent', fg: on ? '#121417' : '#c9ced4', border: on ? '#e9e4da' : '#3a3f46',
+        countBg: on ? '#121417' : '#2a2e33', countFg: on ? '#e9e4da' : '#c9ced4' };
+    });
+    const raw = PROJECTS.find(p => p.id === this.state.openId);
+    let cur = {};
+    if (raw) {
+      const d = decorate(raw);
+      const hl = raw.highlights[L] || [];
+      const meta = [{ k: t.mRole, v: raw.role[L] }];
+      if (raw.client) meta.push({ k: t.mClient, v: raw.client });
+      meta.push({ k: t.mYear, v: raw.year });
+      cur = { ...d, slug: raw.id, highlights: hl, hasHighlights: hl.length > 0, meta,
+        links: raw.links.map((l, i) => ({ ...l, bg: i === 0 ? '#d9722e' : '#e9e4da', fg: '#121417' })) };
+    }
+    return {
+      t, filters, visible: this.list().map(decorate), modalOpen: !!raw, cur,
+      close: () => this.setState({ openId: null }), stop: (e) => e.stopPropagation(),
+      prev: () => this.step(-1), next: () => this.step(1),
+      setPt: () => this.setState({ lang: 'PT' }), setEn: () => this.setState({ lang: 'EN' }),
+      ptBg: pt ? '#121417' : 'transparent', ptFg: pt ? '#e9e4da' : '#121417',
+      enBg: pt ? 'transparent' : '#121417', enFg: pt ? '#121417' : '#e9e4da',
+      skills: ['SPA', 'OpenAPI', 'ERP', 'SaaS', 'CRM', pt ? 'IA' : 'AI'],
+      experience: pt ? [
+        { dot: '#d9722e', role: 'Desenvolvedor front-end · Digital Ventura', period: '20XX — hoje', detail: 'Front-end do ERP Gestão Auto: vendas, faturamento, estoque e cadastros.' },
+        { dot: '#6f7f4f', role: 'Desenvolvedor freelance', period: '20XX — hoje', detail: 'Produtos SaaS próprios e sob encomenda, como Studfy e Mille.' }
+      ] : [
+        { dot: '#d9722e', role: 'Front-end developer · Digital Ventura', period: '20XX — now', detail: 'Front-end for the Gestão Auto ERP: sales, invoicing, inventory and records.' },
+        { dot: '#6f7f4f', role: 'Freelance developer', period: '20XX — now', detail: 'Own and client SaaS products, including Studfy and Mille.' }
+      ],
+      testimonials: [
+        { text: pt ? '“Depoimento de um cliente sobre o trabalho — substitua por um texto real.”' : '“A client testimonial about the work — replace with a real quote.”', name: pt ? 'Nome do cliente' : 'Client name', role: pt ? 'Cargo · Empresa' : 'Role · Company', tint: '#d9722e' },
+        { text: pt ? '“Segundo depoimento — prazo, comunicação, resultado.”' : '“Second testimonial — timeline, communication, results.”', name: pt ? 'Nome do cliente' : 'Client name', role: pt ? 'Cargo · Empresa' : 'Role · Company', tint: '#8a96a3' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

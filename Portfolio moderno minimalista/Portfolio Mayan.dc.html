@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-f20508f3-0053-4a7b-b896-946083cb10c7/styles.css">
+<script src="_ds/organic-f20508f3-0053-4a7b-b896-946083cb10c7/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+body { margin: 0; text-wrap: pretty; overflow-x: clip; background: var(--color-bg); }
+a { color: var(--color-accent-700); text-decoration: none; }
+a:hover { color: var(--color-accent-800); }
+</style>
+</helmet>
+
+<nav class="nav" style="padding-inline: max(clamp(20px,5vw,72px), calc((100% - 1200px) / 2 + clamp(20px,5vw,72px)));">
+  <span class="nav-brand">Mayan Kelwin</span>
+  <a href="#projetos" style="white-space:nowrap;">{{ t.navProjects }}</a>
+  <a href="#experiencia" style="white-space:nowrap;">{{ t.navExp }}</a>
+  <div style="display:flex; gap:4px; padding:4px; border-radius:999px; background:var(--color-neutral-200);">
+    <button type="button" onClick="{{ setPt }}" style="border:0; cursor:pointer; font:inherit; font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; background:{{ ptBg }}; color:var(--color-text);">PT</button>
+    <button type="button" onClick="{{ setEn }}" style="border:0; cursor:pointer; font:inherit; font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; background:{{ enBg }}; color:var(--color-text);">EN</button>
+  </div>
+  <a href="#contato" class="btn btn-primary" style="color:var(--color-bg); white-space:nowrap;">{{ t.cta }}</a>
+</nav>
+
+<div style="max-width:1200px; margin:0 auto; padding:0 clamp(20px,5vw,72px);">
+
+  <sc-if value="{{ heroA }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Hero A" style="position:relative; padding:120px 0 104px;">
+      <div style="position:absolute; right:0; top:-200px; width:420px; height:420px; border-radius:50%; background:var(--color-accent-2-200); z-index:-1; pointer-events:none;"></div>
+      <div style="display:flex; gap:var(--space-2); margin-bottom:32px;"><span class="tag tag-accent-2">{{ t.available }}</span></div>
+      <h1 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(44px,6.6vw,88px); line-height:1.06; margin:0 0 0 -0.028em; max-width:15ch;">
+        <span style="display:block;">{{ t.h1a }}</span>
+        <span style="display:block; color:var(--color-accent);">{{ t.h1b }}</span>
+      </h1>
+      <p style="font-size:18px; line-height:1.65; max-width:54ch; margin:36px 0 0; color:color-mix(in srgb, var(--color-text) 80%, transparent);">{{ t.intro }}</p>
+      <div style="display:flex; gap:var(--space-3); flex-wrap:wrap; margin-top:36px;">
+        <a href="#contato" class="btn btn-primary" style="color:var(--color-bg);">{{ t.cta }}</a>
+        <a href="#projetos" class="btn btn-ghost">{{ t.seeProjects }}</a>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ heroB }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Hero B" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:56px; align-items:center; padding:96px 0 96px;">
+      <div style="display:flex; flex-direction:column; gap:32px;">
+        <div style="display:flex;"><span class="tag tag-accent-2">{{ t.available }}</span></div>
+        <h1 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(40px,5.2vw,68px); line-height:1.06; margin:0 0 0 -0.028em;">
+          <span style="display:block;">{{ t.h1a }}</span>
+          <span style="display:block; color:var(--color-accent);">{{ t.h1b }}</span>
+        </h1>
+        <p style="font-size:17px; line-height:1.65; max-width:48ch; margin:0; color:color-mix(in srgb, var(--color-text) 80%, transparent);">{{ t.intro }}</p>
+        <div style="display:flex; gap:var(--space-3); flex-wrap:wrap;">
+          <a href="#contato" class="btn btn-primary" style="color:var(--color-bg);">{{ t.cta }}</a>
+          <a href="#projetos" class="btn btn-ghost">{{ t.seeProjects }}</a>
+        </div>
+      </div>
+      <div style="position:relative;">
+        <div style="position:absolute; left:-40px; bottom:-40px; width:220px; height:220px; border-radius:50%; background:var(--color-accent-200); z-index:-1;"></div>
+        <div class="washed" style="border-radius:calc(2 * var(--radius-lg)); overflow:hidden; aspect-ratio:4 / 3; box-shadow:var(--shadow-md);">
+          <image-slot id="hero-b" shape="rect" src="uploads/imagens-1790697056427-zcvu.png" placeholder="Projeto em destaque" style="width:100%; height:100%;"></image-slot>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ heroC }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Hero C" style="padding:112px 0 96px; display:flex; flex-direction:column; gap:56px;">
+      <div style="display:flex; flex-direction:column; gap:32px;">
+        <h1 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(44px,6.6vw,88px); line-height:1.06; margin:0 0 0 -0.028em; max-width:15ch;">
+          <span style="display:block;">{{ t.h1a }}</span>
+          <span style="display:block; color:var(--color-accent);">{{ t.h1b }}</span>
+        </h1>
+        <p style="font-size:18px; line-height:1.65; max-width:54ch; margin:0; color:color-mix(in srgb, var(--color-text) 80%, transparent);">{{ t.intro }}</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center;">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+          <a href="#projetos" style="width:{{ p.circle }}; aspect-ratio:1; border-radius:50%; background:{{ p.tint }}; display:grid; place-content:center; text-align:center; gap:6px; padding:24px; box-sizing:border-box; color:var(--color-text);" style-hover="transform: scale(1.03);">
+            <span style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:26px; line-height:1.1;">{{ p.title }}</span>
+            <span style="font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-weight:600; color:color-mix(in srgb, var(--color-text) 72%, transparent);">{{ p.tag }}</span>
+          </a>
+        </sc-for>
+        <a href="#contato" class="btn btn-primary" style="color:var(--color-bg); margin-left:12px;">{{ t.cta }}</a>
+      </div>
+    </section>
+  </sc-if>
+
+  <section id="projetos" data-screen-label="Projetos" style="padding:56px 0 104px;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap; margin-bottom:56px;">
+      <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(32px,3.6vw,44px); line-height:1.1; margin:0;">{{ t.projectsTitle }}</h2>
+      <span style="font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-weight:600; color:var(--color-accent-700);">{{ t.projectsKicker }}</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:88px;">
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+        <article style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:32px clamp(32px,5vw,80px); align-items:center;">
+          <div class="washed" style="border-radius:calc(2 * var(--radius-lg)); overflow:hidden; aspect-ratio:16 / 10; background:{{ p.tint }};">
+            <image-slot id="{{ p.slot }}" shape="rect" src="{{ p.src }}" placeholder="{{ t.dropImage }}" style="width:100%; height:100%;"></image-slot>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px; max-width:46ch;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="2">
+                <span class="tag tag-outline">{{ tg }}</span>
+              </sc-for>
+            </div>
+            <h3 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(28px,3vw,36px); line-height:1.15; margin:0;">{{ p.title }}</h3>
+            <p style="font-size:17px; line-height:1.65; margin:0; color:color-mix(in srgb, var(--color-text) 80%, transparent);">{{ p.desc }}</p>
+            <span style="font-size:14px; color:color-mix(in srgb, var(--color-text) 70%, transparent);">{{ p.client }}</span>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="experiencia" data-screen-label="Experiência" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:40px clamp(32px,6vw,112px); padding:56px 0 104px;">
+    <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(32px,3.6vw,44px); line-height:1.1; margin:0;">{{ t.expTitle }}</h2>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <sc-for list="{{ experience }}" as="e" hint-placeholder-count="2">
+        <div style="display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 24px; padding:24px 28px; border-radius:var(--radius-lg); background:var(--color-surface, var(--color-neutral-100));">
+          <span style="font-weight:600; font-size:17px;">{{ e.role }}</span>
+          <span style="font-size:14px; color:color-mix(in srgb, var(--color-text) 70%, transparent); white-space:nowrap;">{{ e.period }}</span>
+          <span style="font-size:15.5px; line-height:1.6; grid-column:1 / -1; color:color-mix(in srgb, var(--color-text) 78%, transparent);">{{ e.detail }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Depoimentos" style="padding:56px 0 104px;">
+    <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(32px,3.6vw,44px); line-height:1.1; margin:0 0 56px;">{{ t.testiTitle }}</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:56px clamp(32px,5vw,80px);">
+      <sc-for list="{{ testimonials }}" as="q" hint-placeholder-count="2">
+        <figure style="margin:0; display:flex; flex-direction:column; gap:24px;">
+          <blockquote style="margin:0; font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(22px,2.2vw,28px); line-height:1.35;">{{ q.text }}</blockquote>
+          <figcaption style="display:flex; gap:14px; align-items:center;">
+            <div style="width:44px; height:44px; border-radius:50%; background:{{ q.tint }}; flex:none;"></div>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <span style="font-weight:600; font-size:15.5px;">{{ q.name }}</span>
+              <span style="font-size:14px; color:color-mix(in srgb, var(--color-text) 70%, transparent);">{{ q.role }}</span>
+            </div>
+          </figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="contato" data-screen-label="Contato" style="padding:0 0 64px;">
+    <div style="background:var(--color-accent-2-100); border-radius:calc(2 * var(--radius-lg)); padding:clamp(40px,6vw,88px) clamp(24px,5vw,72px); display:flex; flex-direction:column; gap:28px;">
+      <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(34px,4.6vw,60px); line-height:1.08; margin:0; max-width:16ch;">{{ t.contactTitle }}</h2>
+      <p style="font-size:17px; line-height:1.65; margin:0; max-width:50ch; color:color-mix(in srgb, var(--color-text) 80%, transparent);">{{ t.contactSub }}</p>
+      <div style="display:flex; gap:var(--space-3); flex-wrap:wrap; align-items:center;">
+        <a href="mailto:mayankelwin@gmail.com" class="btn btn-primary" style="color:var(--color-bg);">mayankelwin@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 0 48px; font-size:14px; color:color-mix(in srgb, var(--color-text) 70%, transparent);">
+    <span>© 2026 Mayan Kelwin Bispo da Silva</span>
+    <a href="#">{{ t.top }}</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroLayout&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;A — Tipográfico&quot;, &quot;B — Com projeto&quot;, &quot;C — Círculos&quot;], &quot;default&quot;: &quot;A — Tipográfico&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;defaultLang&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;PT&quot;, &quot;EN&quot;], &quot;default&quot;: &quot;PT&quot;, &quot;tsType&quot;: &quot;'PT' | 'EN'&quot;}}">
+class Component extends DCLogic {
+  state = { lang: null };
+  renderVals() {
+    const lang = this.state.lang ?? this.props.defaultLang ?? 'PT';
+    const pt = lang === 'PT';
+    const hero = this.props.heroLayout ?? 'A — Tipográfico';
+    const T = pt ? {
+      navProjects: 'Projetos', navExp: 'Experiência', cta: 'Pedir orçamento', seeProjects: 'Ver projetos',
+      available: 'Disponível para freelas',
+      h1a: 'Desenvolvedor front-end.', h1b: 'Sistemas que viram rotina.',
+      intro: 'Sou Mayan Kelwin. Construo SPAs, ERPs e produtos SaaS com interfaces limpas, integradas a APIs bem definidas. Trabalho com empresas que precisam de software sério sem complicação.',
+      projectsTitle: 'Projetos selecionados', projectsKicker: '3 produtos', dropImage: 'Imagem do projeto',
+      expTitle: 'Experiência', testiTitle: 'O que dizem',
+      contactTitle: 'Tem um sistema para tirar do papel?', contactSub: 'Conte o que você precisa. Respondo por e-mail com escopo, prazo e valor.',
+      top: 'Voltar ao topo'
+    } : {
+      navProjects: 'Work', navExp: 'Experience', cta: 'Get a quote', seeProjects: 'See work',
+      available: 'Available for freelance',
+      h1a: 'Front-end developer.', h1b: 'Systems people rely on.',
+      intro: "I'm Mayan Kelwin. I build SPAs, ERPs and SaaS products with clean interfaces, wired to well-defined APIs. I work with companies that need serious software without the fuss.",
+      projectsTitle: 'Selected work', projectsKicker: '3 products', dropImage: 'Project image',
+      expTitle: 'Experience', testiTitle: 'Kind words',
+      contactTitle: 'Got a system to build?', contactSub: 'Tell me what you need. I reply by email with scope, timeline and price.',
+      top: 'Back to top'
+    };
+    return {
+      t: T,
+      heroA: hero.startsWith('A'), heroB: hero.startsWith('B'), heroC: hero.startsWith('C'),
+      setPt: () => this.setState({ lang: 'PT' }), setEn: () => this.setState({ lang: 'EN' }),
+      ptBg: pt ? 'var(--color-bg)' : 'transparent', enBg: pt ? 'transparent' : 'var(--color-bg)',
+      projects: [
+        { slot: 'proj-gestao', src: 'uploads/imagens-1790697056427-zcvu.png', title: 'Gestão Auto', circle: '240px', tint: 'var(--color-accent-100)',
+          tag: 'ERP', tags: pt ? ['ERP', 'SPA', 'OpenAPI'] : ['ERP', 'SPA', 'OpenAPI'], client: 'Digital Ventura',
+          desc: pt ? 'SPA do módulo front-end de um ERP para o setor automotivo, cobrindo fluxos de vendas, faturamento, estoque e cadastros — consumindo uma API própria via contrato OpenAPI, sem lógica de negócio ou persistência local.'
+                   : 'Front-end SPA for an automotive ERP covering sales, invoicing, inventory and records — consuming an in-house API through an OpenAPI contract, with no business logic or local persistence.' },
+        { slot: 'proj-studfy', src: '', title: 'Studfy', circle: '200px', tint: 'var(--color-accent-2-200)',
+          tag: pt ? 'Educação' : 'Education', tags: pt ? ['Educação', 'IA'] : ['Education', 'AI'], client: pt ? 'Produto próprio' : 'Own product',
+          desc: pt ? 'Sistema de ensino com IA e motor de caderno.' : 'AI-powered learning system with a notebook engine.' },
+        { slot: 'proj-mille', src: '', title: 'Mille', circle: '220px', tint: 'var(--color-accent-2-100)',
+          tag: 'CRM', tags: ['CRM', 'Workspaces'], client: pt ? 'Produto próprio' : 'Own product',
+          desc: pt ? 'CRM completo e gestão super minimalista, com foco em workspaces.' : 'A complete CRM and ultra-minimal management tool built around workspaces.' }
+      ],
+      experience: pt ? [
+        { role: 'Desenvolvedor front-end · Digital Ventura', period: '20XX — hoje', detail: 'Front-end do ERP Gestão Auto: vendas, faturamento, estoque e cadastros.' },
+        { role: 'Desenvolvedor freelance', period: '20XX — hoje', detail: 'Produtos SaaS próprios e sob encomenda, como Studfy e Mille.' }
+      ] : [
+        { role: 'Front-end developer · Digital Ventura', period: '20XX — now', detail: 'Front-end for the Gestão Auto ERP: sales, invoicing, inventory and records.' },
+        { role: 'Freelance developer', period: '20XX — now', detail: 'Own and client SaaS products, including Studfy and Mille.' }
+      ],
+      testimonials: [
+        { text: pt ? '“Depoimento de um cliente sobre o trabalho — substitua por um texto real.”' : '“A client testimonial about the work — replace with a real quote.”', name: pt ? 'Nome do cliente' : 'Client name', role: pt ? 'Cargo · Empresa' : 'Role · Company', tint: 'var(--color-accent-200)' },
+        { text: pt ? '“Segundo depoimento — prazo, comunicação, resultado.”' : '“Second testimonial — timeline, communication, results.”', name: pt ? 'Nome do cliente' : 'Client name', role: pt ? 'Cargo · Empresa' : 'Role · Company', tint: 'var(--color-accent-2-300)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-f20508f3-0053-4a7b-b896-946083cb10c7/styles.css">
+<script src="_ds/organic-f20508f3-0053-4a7b-b896-946083cb10c7/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+body { margin: 0; text-wrap: pretty; overflow-x: clip; background: var(--color-bg); }
+a { color: var(--color-accent-700); text-decoration: none; }
+a:hover { color: var(--color-accent-800); }
+</style>
+</helmet>
+
+<nav class="nav" style="padding-inline: max(clamp(20px,5vw,72px), calc((100% - 1200px) / 2 + clamp(20px,5vw,72px)));">
+  <span class="nav-brand">Seu Nome</span>
+  <a href="#projetos" style="white-space:nowrap;">Projetos</a>
+  <a href="#sobre" style="white-space:nowrap;">Sobre</a>
+  <a href="#contato" class="btn btn-primary" style="color: var(--color-bg);">Vamos conversar</a>
+</nav>
+
+<div style="max-width:1200px; margin:0 auto; padding:0 clamp(20px,5vw,72px);">
+
+  <section data-screen-label="Hero" style="position:relative; padding:112px 0 96px;">
+    <sc-if value="{{ showCircle }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; right:0; top:-200px; width:420px; height:420px; border-radius:50%; background:var(--color-accent-2-200); z-index:-1; pointer-events:none;"></div>
+    </sc-if>
+    <div style="display:flex; gap:var(--space-2); margin-bottom:32px;">
+      <span class="tag tag-accent-2">Disponível para projetos</span>
+    </div>
+    <h1 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(44px,6.4vw,84px); line-height:1.06; margin:0 0 0 -0.028em; max-width:14ch;">
+      <span style="display:block;">Designer de produto.</span>
+      <span style="display:block; color:var(--color-accent);">Interfaces calmas.</span>
+    </h1>
+    <p style="font-size:18px; line-height:1.65; max-width:52ch; margin:36px 0 0; color:color-mix(in srgb, var(--color-text) 80%, transparent);">Desenho produtos digitais simples de usar, do primeiro rascunho ao lançamento. Hoje em São Paulo, trabalhando com times do mundo todo.</p>
+    <div style="display:flex; gap:var(--space-3); flex-wrap:wrap; margin-top:36px;">
+      <a href="#projetos" class="btn btn-primary" style="color:var(--color-bg);">Ver projetos</a>
+      <a href="#contato" class="btn btn-ghost">Contato</a>
+    </div>
+  </section>
+
+  <section id="projetos" data-screen-label="Projetos" style="padding:56px 0 96px;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap; margin-bottom:48px;">
+      <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(32px,3.6vw,44px); line-height:1.1; margin:0;">Projetos selecionados</h2>
+      <span style="font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-weight:600; color:var(--color-accent-700);">2022 — 2026</span>
+    </div>
+
+    <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap:56px 40px;">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+          <a href="#projetos" style="display:flex; flex-direction:column; gap:20px; color:var(--color-text);" style-hover="transform: translateY(-4px);">
+            <div class="washed" style="border-radius:calc(2 * var(--radius-lg)); overflow:hidden; aspect-ratio:4 / 3; background:{{ p.tint }};">
+              <image-slot id="{{ p.slot }}" shape="rect" placeholder="Imagem do projeto" style="width:100%; height:100%;"></image-slot>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; padding-left:4px;">
+              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <span class="tag tag-outline">{{ p.tag }}</span>
+                <span style="font-size:14px; color:color-mix(in srgb, var(--color-text) 70%, transparent);">{{ p.year }}</span>
+              </div>
+              <h3 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:26px; line-height:1.2; margin:4px 0 0;">{{ p.title }}</h3>
+              <p style="font-size:16px; line-height:1.6; margin:0; max-width:46ch; color:color-mix(in srgb, var(--color-text) 78%, transparent);">{{ p.desc }}</p>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+          <a href="#projetos" style="display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 32px; align-items:center; padding:28px 32px; border-radius:999px; color:var(--color-text); background:transparent;" style-hover="background: var(--color-accent-100);">
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <h3 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(22px,2.4vw,30px); line-height:1.2; margin:0;">{{ p.title }}</h3>
+              <p style="font-size:15.5px; line-height:1.5; margin:0; color:color-mix(in srgb, var(--color-text) 75%, transparent);">{{ p.desc }}</p>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <span class="tag tag-outline">{{ p.tag }}</span>
+              <span style="font-size:14px; color:color-mix(in srgb, var(--color-text) 70%, transparent);">{{ p.year }}</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+  </section>
+
+  <section id="sobre" data-screen-label="Sobre" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:56px clamp(32px,6vw,112px); align-items:center; padding:56px 0 96px;">
+    <div style="display:flex; flex-direction:column; gap:24px; max-width:56ch;">
+      <span style="font-size:13px; letter-spacing:0.06em; text-transform:uppercase; font-weight:600; color:var(--color-accent-700);">Sobre</span>
+      <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(28px,3vw,38px); line-height:1.2; margin:0;">Gosto de problemas confusos e soluções que parecem óbvias depois.</h2>
+      <p style="font-size:17px; line-height:1.65; margin:0; color:color-mix(in srgb, var(--color-text) 80%, transparent);">Há oito anos trabalho entre pesquisa, design de interação e sistemas visuais. Passei por fintechs, saúde e educação, sempre perto de engenharia e das pessoas que usam o produto.</p>
+      <div style="display:flex; flex-direction:column; gap:4px; margin-top:8px;">
+        <sc-for list="{{ experience }}" as="e" hint-placeholder-count="3">
+          <div style="display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; padding:14px 0;">
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <span style="font-weight:600; font-size:16px;">{{ e.role }}</span>
+              <span style="font-size:15px; color:color-mix(in srgb, var(--color-text) 72%, transparent);">{{ e.company }}</span>
+            </div>
+            <span style="font-size:14px; color:color-mix(in srgb, var(--color-text) 70%, transparent); white-space:nowrap;">{{ e.period }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div class="washed" style="justify-self:center; width:min(380px,100%); aspect-ratio:1; border-radius:50%; overflow:hidden; background:var(--color-accent-100);">
+      <image-slot id="retrato" shape="circle" placeholder="Seu retrato" style="width:100%; height:100%;"></image-slot>
+    </div>
+  </section>
+
+  <section id="contato" data-screen-label="Contato" style="padding:0 0 64px;">
+    <div style="background:var(--color-accent-2-100); border-radius:calc(2 * var(--radius-lg)); padding:clamp(40px,6vw,80px) clamp(24px,5vw,72px); display:flex; flex-direction:column; gap:28px;">
+      <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(34px,4.6vw,60px); line-height:1.08; margin:0; max-width:16ch;">Tem um projeto em mente?</h2>
+      <p style="font-size:17px; line-height:1.65; margin:0; max-width:48ch; color:color-mix(in srgb, var(--color-text) 80%, transparent);">Respondo em até dois dias úteis.</p>
+      <div style="display:flex; gap:var(--space-3); flex-wrap:wrap; align-items:center;">
+        <a href="mailto:ola@seunome.com" class="btn btn-primary" style="color:var(--color-bg);">ola@seunome.com</a>
+        <a href="#" class="btn btn-ghost">LinkedIn</a>
+        <a href="#" class="btn btn-ghost">Dribbble</a>
+        <a href="#" class="btn btn-ghost">Currículo (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 0 48px; font-size:14px; color:color-mix(in srgb, var(--color-text) 70%, transparent);">
+    <span>© 2026 Seu Nome</span>
+    <a href="#">Voltar ao topo</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;projectLayout&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Grade&quot;, &quot;Lista&quot;], &quot;default&quot;: &quot;Grade&quot;, &quot;tsType&quot;: &quot;'Grade' | 'Lista'&quot;}, &quot;showCircle&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const layout = this.props.projectLayout ?? 'Grade';
+    return {
+      isGrid: layout === 'Grade',
+      isList: layout === 'Lista',
+      showCircle: this.props.showCircle ?? true,
+      projects: [
+        { slot: 'proj-1', title: 'Onboarding do Banco Aurora', desc: 'Redesenho da abertura de conta, de 14 para 6 etapas.', tag: 'Fintech', year: '2026', tint: 'var(--color-accent-100)' },
+        { slot: 'proj-2', title: 'Prontuário Vivo', desc: 'Painel clínico para equipes de enfermagem em hospitais públicos.', tag: 'Saúde', year: '2025', tint: 'var(--color-accent-2-100)' },
+        { slot: 'proj-3', title: 'Trilha — app de estudos', desc: 'Planos de estudo adaptativos para vestibulandos.', tag: 'Educação', year: '2024', tint: 'var(--color-accent-2-200)' },
+        { slot: 'proj-4', title: 'Sistema de design Raiz', desc: 'Biblioteca de componentes usada por 9 times de produto.', tag: 'Design system', year: '2023', tint: 'var(--color-accent-200)' }
+      ],
+      experience: [
+        { role: 'Designer de produto sênior', company: 'Banco Aurora', period: '2024 — hoje' },
+        { role: 'Designer de produto', company: 'Clínica Digital', period: '2021 — 2024' },
+        { role: 'Designer de interação', company: 'Estúdio Norte', period: '2018 — 2021' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

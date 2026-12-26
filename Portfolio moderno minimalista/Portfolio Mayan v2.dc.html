@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-f20508f3-0053-4a7b-b896-946083cb10c7/styles.css">
+<script src="_ds/organic-f20508f3-0053-4a7b-b896-946083cb10c7/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+body { margin: 0; text-wrap: pretty; overflow-x: clip; background: var(--color-bg); }
+a { color: var(--color-accent-700); text-decoration: none; }
+a:hover { color: var(--color-accent-800); }
+</style>
+</helmet>
+
+<div style="position:sticky; top:16px; z-index:10; max-width:1200px; margin:16px auto 0; padding:0 clamp(16px,4vw,56px);">
+  <nav style="display:flex; align-items:center; gap:clamp(12px,2.5vw,28px); padding:10px 10px 10px 24px; background:var(--color-bg); border:2.5px solid var(--color-text); border-radius:999px; box-shadow:4px 4px 0 var(--color-text);">
+    <span style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:20px; margin-right:auto; white-space:nowrap;">Mayan<span style="color:var(--color-accent);">.</span></span>
+    <a href="#projetos" style="white-space:nowrap; font-weight:600; color:var(--color-text);" style-hover="color: var(--color-accent-700);">{{ t.navProjects }}</a>
+    <a href="#experiencia" style="white-space:nowrap; font-weight:600; color:var(--color-text);" style-hover="color: var(--color-accent-700);">{{ t.navExp }}</a>
+    <div style="display:flex; gap:2px; padding:3px; border-radius:999px; border:2px solid var(--color-text);">
+      <button type="button" onClick="{{ setPt }}" style="border:0; cursor:pointer; font:inherit; font-size:13px; font-weight:700; padding:5px 11px; border-radius:999px; background:{{ ptBg }}; color:{{ ptFg }};">PT</button>
+      <button type="button" onClick="{{ setEn }}" style="border:0; cursor:pointer; font:inherit; font-size:13px; font-weight:700; padding:5px 11px; border-radius:999px; background:{{ enBg }}; color:{{ enFg }};">EN</button>
+    </div>
+    <a href="#contato" style="white-space:nowrap; font-weight:700; font-size:15px; padding:10px 20px; border-radius:999px; background:var(--color-accent); color:var(--color-text); border:2.5px solid var(--color-text);" style-hover="background: var(--color-accent-400); color: var(--color-text);">{{ t.cta }}</a>
+  </nav>
+</div>
+
+<div style="max-width:1200px; margin:0 auto; padding:0 clamp(20px,5vw,72px);">
+
+  <section data-screen-label="Hero" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap:64px clamp(32px,5vw,72px); align-items:center; padding:96px 0 112px;">
+    <div style="display:flex; flex-direction:column; gap:28px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:12px; height:12px; border-radius:50%; background:var(--color-accent-2); border:2px solid var(--color-text);"></span>
+        <span style="font-size:14px; font-weight:700; letter-spacing:0.04em;">{{ t.available }}</span>
+      </div>
+      <h1 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(44px,6vw,80px); line-height:1.04; margin:0 0 0 -0.028em;">
+        {{ t.h1a }} <span style="display:inline-block; background:var(--color-accent-2-200); border:2.5px solid var(--color-text); border-radius:999px; padding:0 0.28em 0.06em; transform:rotate(-2deg); box-shadow:4px 4px 0 var(--color-text);">{{ t.h1b }}</span>
+      </h1>
+      <p style="font-size:18px; line-height:1.65; max-width:48ch; margin:0; color:color-mix(in srgb, var(--color-text) 82%, transparent);">{{ t.intro }}</p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+        <a href="#contato" style="font-weight:700; font-size:16px; padding:14px 26px; border-radius:999px; background:var(--color-accent); color:var(--color-text); border:2.5px solid var(--color-text); box-shadow:4px 4px 0 var(--color-text);" style-hover="transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--color-text); color: var(--color-text);" style-active="transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--color-text);">{{ t.cta }}</a>
+        <a href="#projetos" style="font-weight:700; font-size:16px; padding:14px 26px; border-radius:999px; color:var(--color-text); border:2.5px solid var(--color-text);" style-hover="background: var(--color-neutral-200); color: var(--color-text);">{{ t.seeProjects }}</a>
+      </div>
+    </div>
+
+    <div style="position:relative; padding:24px 24px 32px 0;">
+      <div style="position:absolute; right:-8px; top:-24px; z-index:2; width:128px; height:128px; border-radius:50%; background:var(--color-accent-200); border:2.5px solid var(--color-text); display:grid; place-content:center; text-align:center; transform:rotate(10deg); box-shadow:4px 4px 0 var(--color-text);">
+        <span style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:22px; line-height:1.1;">{{ t.stickerA }}</span>
+        <span style="font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-top:4px;">{{ t.stickerB }}</span>
+      </div>
+      <div style="border:2.5px solid var(--color-text); border-radius:calc(1.5 * var(--radius-lg)); background:var(--color-neutral-100); box-shadow:8px 8px 0 var(--color-text); overflow:hidden; transform:rotate(-1.5deg);">
+        <div style="display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:2.5px solid var(--color-text); background:var(--color-bg);">
+          <span style="width:12px; height:12px; border-radius:50%; background:var(--color-accent); border:2px solid var(--color-text);"></span>
+          <span style="width:12px; height:12px; border-radius:50%; background:var(--color-accent-200); border:2px solid var(--color-text);"></span>
+          <span style="width:12px; height:12px; border-radius:50%; background:var(--color-accent-2-300); border:2px solid var(--color-text);"></span>
+          <span style="margin-left:12px; font-size:13px; font-weight:600;">gestao-auto</span>
+        </div>
+        <div class="washed" style="aspect-ratio:16 / 10;">
+          <image-slot id="v2-hero" shape="rect" src="uploads/imagens-1790697056427-zcvu.png" placeholder="Projeto em destaque" style="width:100%; height:100%;"></image-slot>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Stack" style="padding:0 0 104px;">
+    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+      <span style="font-size:14px; font-weight:700; letter-spacing:0.04em; margin-right:8px;">{{ t.stackLabel }}</span>
+      <sc-for list="{{ stack }}" as="s" hint-placeholder-count="6">
+        <span style="font-size:15px; font-weight:600; padding:8px 16px; border-radius:999px; border:2px solid var(--color-text); background:var(--color-bg);">{{ s }}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="projetos" data-screen-label="Projetos" style="padding:0 0 112px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:56px;">
+      <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(34px,4vw,52px); line-height:1.08; margin:0;">{{ t.projectsTitle }}</h2>
+      <span style="font-size:15px; font-weight:600; max-width:32ch; color:color-mix(in srgb, var(--color-text) 78%, transparent);">{{ t.projectsSub }}</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:48px;">
+      <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+        <article style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:32px clamp(28px,4vw,56px); align-items:center; padding:clamp(20px,3vw,36px); border:2.5px solid var(--color-text); border-radius:calc(2 * var(--radius-lg)); background:{{ p.tint }}; box-shadow:6px 6px 0 var(--color-text);">
+          <div style="border:2.5px solid var(--color-text); border-radius:var(--radius-lg); overflow:hidden; background:var(--color-bg);">
+            <div style="display:flex; gap:6px; padding:10px 14px; border-bottom:2.5px solid var(--color-text);">
+              <span style="width:10px; height:10px; border-radius:50%; border:2px solid var(--color-text);"></span>
+              <span style="width:10px; height:10px; border-radius:50%; border:2px solid var(--color-text);"></span>
+              <span style="width:10px; height:10px; border-radius:50%; border:2px solid var(--color-text);"></span>
+            </div>
+            <div class="washed" style="aspect-ratio:16 / 10;">
+              <image-slot id="{{ p.slot }}" shape="rect" src="{{ p.src }}" placeholder="{{ t.dropImage }}" style="width:100%; height:100%;"></image-slot>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:18px; max-width:46ch;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <span style="width:48px; height:48px; flex:none; border-radius:50%; background:var(--color-bg); border:2.5px solid var(--color-text); display:grid; place-content:center; font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:18px;">{{ p.num }}</span>
+              <span style="font-size:14px; font-weight:700;">{{ p.client }}</span>
+            </div>
+            <h3 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(30px,3.2vw,40px); line-height:1.1; margin:0;">{{ p.title }}</h3>
+            <p style="font-size:17px; line-height:1.65; margin:0;">{{ p.desc }}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="2">
+                <span style="font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px; border:2px solid var(--color-text); background:var(--color-bg);">{{ tg }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="experiencia" data-screen-label="Experiência" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:40px clamp(32px,6vw,112px); padding:0 0 112px;">
+    <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(34px,4vw,52px); line-height:1.08; margin:0;">{{ t.expTitle }}</h2>
+    <div style="display:flex; flex-direction:column; gap:0; border-left:3px solid var(--color-text); margin-left:10px;">
+      <sc-for list="{{ experience }}" as="e" hint-placeholder-count="2">
+        <div style="position:relative; padding:0 0 40px 36px; display:flex; flex-direction:column; gap:6px;">
+          <span style="position:absolute; left:-12px; top:2px; width:18px; height:18px; border-radius:50%; background:{{ e.dot }}; border:2.5px solid var(--color-text);"></span>
+          <span style="font-size:14px; font-weight:700; color:var(--color-accent-700);">{{ e.period }}</span>
+          <span style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:24px; line-height:1.2;">{{ e.role }}</span>
+          <span style="font-size:16px; line-height:1.6; color:color-mix(in srgb, var(--color-text) 80%, transparent);">{{ e.detail }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Depoimentos" style="padding:0 0 112px;">
+    <h2 style="font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(34px,4vw,52px); line-height:1.08; margin:0 0 56px;">{{ t.testiTitle }}</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:48px clamp(28px,4vw,56px);">
+      <sc-for list="{{ testimonials }}" as="q" hint-placeholder-count="2">
+        <figure style="margin:0; display:flex; flex-direction:column; gap:22px;">
+          <div style="position:relative; padding:28px 32px; border:2.5px solid var(--color-text); border-radius:calc(1.5 * var(--radius-lg)); background:var(--color-neutral-100); box-shadow:5px 5px 0 var(--color-text);">
+            <blockquote style="margin:0; font-size:19px; line-height:1.55; font-weight:500;">{{ q.text }}</blockquote>
+            <span style="position:absolute; left:36px; bottom:-14px; width:22px; height:22px; background:var(--color-neutral-100); border-right:2.5px solid var(--color-text); border-bottom:2.5px solid var(--color-text); transform:rotate(45deg);"></span>
+          </div>
+          <figcaption style="display:flex; gap:14px; align-items:center; padding-left:20px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:{{ q.tint }}; border:2.5px solid var(--color-text); flex:none;"></div>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <span style="font-weight:700; font-size:16px;">{{ q.name }}</span>
+              <span style="font-size:14px; color:color-mix(in srgb, var(--color-text) 72%, transparent);">{{ q.role }}</span>
+            </div>
+          </figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="contato" data-screen-label="Contato" style="padding:0 0 64px;">
+    <div style="position:relative; background:var(--color-accent-2-200); border:2.5px solid var(--color-text); border-radius:calc(2 * var(--radius-lg)); box-shadow:8px 8px 0 var(--color-text); padding:clamp(40px,6vw,88px) clamp(24px,5vw,72px); display:flex; flex-direction:column; gap:28px; overflow:hidden;">
+      <div style="position:absolute; right:-60px; bottom:-60px; width:240px; height:240px; border-radius:50%; background:var(--color-accent-200); border:2.5px solid var(--color-text);"></div>
+      <h2 style="position:relative; font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:clamp(36px,5vw,64px); line-height:1.05; margin:0; max-width:15ch;">{{ t.contactTitle }}</h2>
+      <p style="position:relative; font-size:18px; line-height:1.6; margin:0; max-width:46ch;">{{ t.contactSub }}</p>
+      <div style="position:relative; display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+        <a href="mailto:mayankelwin@gmail.com" style="font-weight:700; font-size:17px; padding:16px 28px; border-radius:999px; background:var(--color-bg); color:var(--color-text); border:2.5px solid var(--color-text); box-shadow:4px 4px 0 var(--color-text);" style-hover="transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--color-text); color: var(--color-text);" style-active="transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--color-text);">mayankelwin@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:24px 0 48px; font-size:14px; font-weight:600;">
+    <span>© 2026 Mayan Kelwin Bispo da Silva</span>
+    <a href="#" style="color:var(--color-text);">{{ t.top }} ↑</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultLang&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;PT&quot;, &quot;EN&quot;], &quot;default&quot;: &quot;PT&quot;, &quot;tsType&quot;: &quot;'PT' | 'EN'&quot;}}">
+class Component extends DCLogic {
+  state = { lang: null };
+  renderVals() {
+    const lang = this.state.lang ?? this.props.defaultLang ?? 'PT';
+    const pt = lang === 'PT';
+    const T = pt ? {
+      navProjects: 'Projetos', navExp: 'Experiência', cta: 'Pedir orçamento', seeProjects: 'Ver projetos',
+      available: 'Aceitando novos projetos',
+      h1a: 'Desenvolvo sistemas que', h1b: 'viram rotina.',
+      intro: 'Sou Mayan Kelwin, desenvolvedor front-end. Construo SPAs, ERPs e produtos SaaS com interfaces limpas, integradas a APIs bem definidas.',
+      stickerA: 'Freela', stickerB: 'ERP · SaaS',
+      stackLabel: 'Trabalho com',
+      projectsTitle: 'Projetos', projectsSub: 'Sistemas de gestão, educação e CRM, do contrato da API à tela.', dropImage: 'Imagem do projeto',
+      expTitle: 'Experiência', testiTitle: 'Clientes',
+      contactTitle: 'Tem um sistema para tirar do papel?', contactSub: 'Conte o que você precisa. Respondo por e-mail com escopo, prazo e valor.',
+      top: 'Voltar ao topo'
+    } : {
+      navProjects: 'Work', navExp: 'Experience', cta: 'Get a quote', seeProjects: 'See work',
+      available: 'Taking on new projects',
+      h1a: 'I build systems that', h1b: 'become routine.',
+      intro: "I'm Mayan Kelwin, a front-end developer. I build SPAs, ERPs and SaaS products with clean interfaces, wired to well-defined APIs.",
+      stickerA: 'Freelance', stickerB: 'ERP · SaaS',
+      stackLabel: 'I work with',
+      projectsTitle: 'Work', projectsSub: 'Management, education and CRM systems, from API contract to screen.', dropImage: 'Project image',
+      expTitle: 'Experience', testiTitle: 'Clients',
+      contactTitle: 'Got a system to build?', contactSub: 'Tell me what you need. I reply by email with scope, timeline and price.',
+      top: 'Back to top'
+    };
+    return {
+      t: T,
+      setPt: () => this.setState({ lang: 'PT' }), setEn: () => this.setState({ lang: 'EN' }),
+      ptBg: pt ? 'var(--color-text)' : 'transparent', ptFg: pt ? 'var(--color-bg)' : 'var(--color-text)',
+      enBg: pt ? 'transparent' : 'var(--color-text)', enFg: pt ? 'var(--color-text)' : 'var(--color-bg)',
+      stack: ['SPA', 'OpenAPI', 'ERP', 'SaaS', 'CRM', pt ? 'IA' : 'AI'],
+      projects: [
+        { num: '01', slot: 'v2-gestao', src: 'uploads/imagens-1790697056427-zcvu.png', title: 'Gestão Auto', tint: 'var(--color-accent-100)',
+          tags: ['ERP', 'SPA', 'OpenAPI'], client: 'Digital Ventura',
+          desc: pt ? 'SPA do módulo front-end de um ERP para o setor automotivo, cobrindo fluxos de vendas, faturamento, estoque e cadastros — consumindo uma API própria via contrato OpenAPI, sem lógica de negócio ou persistência local.'
+                   : 'Front-end SPA for an automotive ERP covering sales, invoicing, inventory and records — consuming an in-house API through an OpenAPI contract, with no business logic or local persistence.' },
+        { num: '02', slot: 'v2-studfy', src: '', title: 'Studfy', tint: 'var(--color-accent-2-100)',
+          tags: pt ? ['Educação', 'IA'] : ['Education', 'AI'], client: pt ? 'Produto próprio' : 'Own product',
+          desc: pt ? 'Sistema de ensino com IA e motor de caderno.' : 'AI-powered learning system with a notebook engine.' },
+        { num: '03', slot: 'v2-mille', src: '', title: 'Mille', tint: 'var(--color-neutral-200)',
+          tags: ['CRM', 'Workspaces'], client: pt ? 'Produto próprio' : 'Own product',
+          desc: pt ? 'CRM completo e gestão super minimalista, com foco em workspaces.' : 'A complete CRM and ultra-minimal management tool built around workspaces.' }
+      ],
+      experience: pt ? [
+        { dot: 'var(--color-accent)', role: 'Desenvolvedor front-end · Digital Ventura', period: '20XX — hoje', detail: 'Front-end do ERP Gestão Auto: vendas, faturamento, estoque e cadastros.' },
+        { dot: 'var(--color-accent-2)', role: 'Desenvolvedor freelance', period: '20XX — hoje', detail: 'Produtos SaaS próprios e sob encomenda, como Studfy e Mille.' }
+      ] : [
+        { dot: 'var(--color-accent)', role: 'Front-end developer · Digital Ventura', period: '20XX — now', detail: 'Front-end for the Gestão Auto ERP: sales, invoicing, inventory and records.' },
+        { dot: 'var(--color-accent-2)', role: 'Freelance developer', period: '20XX — now', detail: 'Own and client SaaS products, including Studfy and Mille.' }
+      ],
+      testimonials: [
+        { text: pt ? '“Depoimento de um cliente sobre o trabalho — substitua por um texto real.”' : '“A client testimonial about the work — replace with a real quote.”', name: pt ? 'Nome do cliente' : 'Client name', role: pt ? 'Cargo · Empresa' : 'Role · Company', tint: 'var(--color-accent-200)' },
+        { text: pt ? '“Segundo depoimento — prazo, comunicação, resultado.”' : '“Second testimonial — timeline, communication, results.”', name: pt ? 'Nome do cliente' : 'Client name', role: pt ? 'Cargo · Empresa' : 'Role · Company', tint: 'var(--color-accent-2-300)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
